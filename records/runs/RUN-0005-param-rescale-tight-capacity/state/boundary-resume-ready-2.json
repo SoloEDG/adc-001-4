@@ -1,0 +1,154 @@
+{
+  "schema": "adc001.migration-boundary/v1",
+  "runId": "RUN-0005",
+  "checkpointId": "checkpoint-48200",
+  "source": {
+    "checkpointId": "checkpoint-48200",
+    "globalStep": 48200,
+    "shardIds": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "shardCount": 6,
+    "tensorBytes": 108,
+    "optimizerBytes": 216,
+    "totalBytes": 324,
+    "tensorDigest": "a91c-e20f-53b8-c184-14da-7f33",
+    "manifestDigest": "fnv1a:7db492c3",
+    "sourceTopologyVersion": "source-topo-v1-4n-c128-roundrobin",
+    "sourcePlacementDigest": "fnv1a:792016e6"
+  },
+  "order": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "confirmedPrefixLength": 4,
+  "confirmedShardIds": [
+    "S0",
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "boundaryShardId": "S3",
+  "targetTopologyVersion": "target-topo-v2-2n-c96",
+  "targetTopologyDigest": "fnv1a:dee6b6fd",
+  "history": [
+    {
+      "seq": 1,
+      "kind": "confirm",
+      "at": "2026-12-08T09:41:10.000Z",
+      "phase": "commit",
+      "message": "confirmed S0",
+      "boundaryShardId": "S0",
+      "confirmedShardIds": [
+        "S0"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    },
+    {
+      "seq": 2,
+      "kind": "confirm",
+      "at": "2026-12-08T09:41:14.000Z",
+      "phase": "commit",
+      "message": "confirmed S1",
+      "boundaryShardId": "S1",
+      "confirmedShardIds": [
+        "S0",
+        "S1"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    },
+    {
+      "seq": 3,
+      "kind": "interrupt",
+      "at": "2026-12-08T09:41:16.000Z",
+      "phase": "write",
+      "message": "interrupted at write: 传输链路重置：流式发送下一批分片时连接中断，worker 会话退出",
+      "boundaryShardId": "S1",
+      "confirmedShardIds": [
+        "S0",
+        "S1"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    },
+    {
+      "seq": 4,
+      "kind": "resume",
+      "at": "2026-12-08T09:41:19.000Z",
+      "message": "恢复 #1：从边界 S1 继续，跳过已确认前缀 S0/S1",
+      "boundaryShardId": "S1",
+      "confirmedShardIds": [
+        "S0",
+        "S1"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    },
+    {
+      "seq": 5,
+      "kind": "confirm",
+      "at": "2026-12-08T09:41:23.000Z",
+      "phase": "commit",
+      "message": "confirmed S2",
+      "boundaryShardId": "S2",
+      "confirmedShardIds": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    },
+    {
+      "seq": 6,
+      "kind": "confirm",
+      "at": "2026-12-08T09:41:27.000Z",
+      "phase": "commit",
+      "message": "confirmed S3",
+      "boundaryShardId": "S3",
+      "confirmedShardIds": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    },
+    {
+      "seq": 7,
+      "kind": "interrupt",
+      "at": "2026-12-08T09:41:29.000Z",
+      "phase": "commit",
+      "message": "interrupted at commit: 第二次中断：目标拓扑提交阶段控制面 ACK 丢失，迁移进程终止",
+      "boundaryShardId": "S3",
+      "confirmedShardIds": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    },
+    {
+      "seq": 8,
+      "kind": "topology-change",
+      "at": "2026-12-08T09:41:31.000Z",
+      "message": "第二次中断后修改参数：节点数 6 -> 2，单节点容量 96 -> 96 GB: target target-topo-v1-6n-c96 -> target-topo-v2-2n-c96",
+      "boundaryShardId": "S3",
+      "confirmedShardIds": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "targetTopologyVersion": "target-topo-v2-2n-c96"
+    }
+  ],
+  "updatedAt": "2026-12-08T09:41:31.000Z"
+}

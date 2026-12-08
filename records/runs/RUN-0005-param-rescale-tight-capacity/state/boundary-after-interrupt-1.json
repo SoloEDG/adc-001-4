@@ -1,0 +1,82 @@
+{
+  "schema": "adc001.migration-boundary/v1",
+  "runId": "RUN-0005",
+  "checkpointId": "checkpoint-48200",
+  "source": {
+    "checkpointId": "checkpoint-48200",
+    "globalStep": 48200,
+    "shardIds": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "shardCount": 6,
+    "tensorBytes": 108,
+    "optimizerBytes": 216,
+    "totalBytes": 324,
+    "tensorDigest": "a91c-e20f-53b8-c184-14da-7f33",
+    "manifestDigest": "fnv1a:7db492c3",
+    "sourceTopologyVersion": "source-topo-v1-4n-c128-roundrobin",
+    "sourcePlacementDigest": "fnv1a:792016e6"
+  },
+  "order": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "confirmedPrefixLength": 2,
+  "confirmedShardIds": [
+    "S0",
+    "S1"
+  ],
+  "boundaryShardId": "S1",
+  "targetTopologyVersion": "target-topo-v1-6n-c96",
+  "targetTopologyDigest": "fnv1a:4ffeed83",
+  "history": [
+    {
+      "seq": 1,
+      "kind": "confirm",
+      "at": "2026-12-08T09:41:10.000Z",
+      "phase": "commit",
+      "message": "confirmed S0",
+      "boundaryShardId": "S0",
+      "confirmedShardIds": [
+        "S0"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    },
+    {
+      "seq": 2,
+      "kind": "confirm",
+      "at": "2026-12-08T09:41:14.000Z",
+      "phase": "commit",
+      "message": "confirmed S1",
+      "boundaryShardId": "S1",
+      "confirmedShardIds": [
+        "S0",
+        "S1"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    },
+    {
+      "seq": 3,
+      "kind": "interrupt",
+      "at": "2026-12-08T09:41:16.000Z",
+      "phase": "write",
+      "message": "interrupted at write: 传输链路重置：流式发送下一批分片时连接中断，worker 会话退出",
+      "boundaryShardId": "S1",
+      "confirmedShardIds": [
+        "S0",
+        "S1"
+      ],
+      "targetTopologyVersion": "target-topo-v1-6n-c96"
+    }
+  ],
+  "updatedAt": "2026-12-08T09:41:16.000Z"
+}

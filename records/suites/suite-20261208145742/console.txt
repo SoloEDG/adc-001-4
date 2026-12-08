@@ -1,0 +1,129 @@
+adc-001 migration resume verification
+suite: suite-20261208145742
+records: /workspace/adc-001-0-1代码生成-4/records
+node: v22.23.4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+▶ RUN-0004 · 基线场景：连续两次中断，第二次中断后节点数 4 → 3
+  参数: 目标 v1：4 节点 × 128 GB；第二次中断后改参为目标 v2：3 节点 × 128 GB（仅承载未确认尾部 S4/S5）
+  记录目录: records/runs/RUN-0004-baseline-two-interruptions/
+  ✅ RUN-0004 源拓扑容量满足 — 4 节点总用 324/512 GB
+  ✅ RUN-0004 输入检查点摘要固定 — a91c-e20f-53b8-c184-14da-7f33
+  ✅ RUN-0004 输入检查点总量 324 GB — 324 GB
+  ✅ RUN-0004 目标 v1 容量满足（全量规划） — 4 节点总用 324/512 GB
+  [中断 #1] 失败阶段=write；确认边界=S1；已确认=[S0, S1]；剩余=[S2, S3, S4, S5]
+  ✅ RUN-0004 中断#1 已确认前缀正确 — S0,S1
+  ✅ RUN-0004 中断#1 剩余清单正确 — S2,S3,S4,S5
+  ✅ RUN-0004 中断#1 进度只计确认分片 — 33.33%（未确认分片不计入）
+  ✅ RUN-0004 中断#1 检查点来源摘要完整
+  ✅ RUN-0004 恢复#1 容量闸门通过
+  ✅ RUN-0004 边界保护：S0 重复写入被拒 — BOUNDARY_REWRITE_FORBIDDEN
+  ✅ RUN-0004 边界保护：S1 重复写入被拒 — BOUNDARY_REWRITE_FORBIDDEN
+  ✅ RUN-0004 重复写入探测后账本仍为 2 条 — 2 writes
+  [中断 #2] 失败阶段=commit；新确认边界=S3（覆盖旧边界 S1）；已确认=[S0, S1, S2, S3]；剩余=[S4, S5]
+  ✅ RUN-0004 中断#2 新边界覆盖旧边界 — S1 -> S3
+  ✅ RUN-0004 中断#2 已确认前缀正确 — S0,S1,S2,S3
+  ✅ RUN-0004 中断#2 剩余清单正确 — S4,S5
+  ✅ RUN-0004 中断#2 检查点来源未丢失 — checkpoint-48200
+  ✅ RUN-0004 中断#2 边界历史保留首次中断 — 7 history entries
+  ✅ RUN-0004 中断#2 后写入账本仅含 S0..S3 各一次 — S0,S1,S2,S3
+  ✅ RUN-0004 改参后目标 v2 容量满足 — 3 节点；尾部 S4=42GB + S5=54GB
+  ✅ RUN-0004 新活动边界覆盖旧指针且指向 v2 — target-topo-v2-3n-c128
+  ✅ RUN-0004 恢复#2 容量闸门通过
+  ✅ RUN-0004 最终阶段写入数量=剩余分片数 — 2 new writes
+  ✅ RUN-0004 最终恢复结论 RECOVERY_OK — RECOVERY_OK
+  ✅ RUN-0004 恢复摘要与输入检查点一致 — a91c-e20f-53b8-c184-14da-7f33
+  ✅ RUN-0004 全部 6 分片逐项 MATCH — S0:MATCH S1:MATCH S2:MATCH S3:MATCH S4:MATCH S5:MATCH
+  ✅ RUN-0004 写入账本每分片恰好一次 — S0,S1,S2,S3,S4,S5
+  ✅ RUN-0004 已确认前缀分片未在恢复阶段重写 — prefix seqs 1,2,3,4
+  ✅ RUN-0004 尾部分片全部写入新拓扑 v2 — S4@worker-01 S5@worker-01
+  ✅ RUN-0004 最终进度 100% 且剩余清单为空 — 100%
+  [恢复] RECOVERY_OK；摘要 a91c-e20f-53b8-c184-14da-7f33
+  ✅ RUN-0004 运行证据文件齐全且位于 RUN 目录内 — 6 evidence files
+  ✓ 运行记录已固化: records/runs/RUN-0004-baseline-two-interruptions/record.json (conclusion=RECOVERY_OK, checks=30/30)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+▶ RUN-0005 · 改参复验：节点 6 → 2，单节点容量收紧为 96 GB
+  参数: 参数修改：初始目标 6 节点 × 96 GB（每分片独占节点）；第二次中断后改为 2 节点 × 96 GB 承载尾部 S4/S5（42 + 54 GB）
+  记录目录: records/runs/RUN-0005-param-rescale-tight-capacity/
+  ✅ RUN-0005 源拓扑容量满足 — 4 节点总用 324/512 GB
+  ✅ RUN-0005 输入检查点摘要固定 — a91c-e20f-53b8-c184-14da-7f33
+  ✅ RUN-0005 输入检查点总量 324 GB — 324 GB
+  ✅ RUN-0005 目标 v1 容量满足（全量规划） — 6 节点总用 324/576 GB
+  [中断 #1] 失败阶段=write；确认边界=S1；已确认=[S0, S1]；剩余=[S2, S3, S4, S5]
+  ✅ RUN-0005 中断#1 已确认前缀正确 — S0,S1
+  ✅ RUN-0005 中断#1 剩余清单正确 — S2,S3,S4,S5
+  ✅ RUN-0005 中断#1 进度只计确认分片 — 33.33%（未确认分片不计入）
+  ✅ RUN-0005 中断#1 检查点来源摘要完整
+  ✅ RUN-0005 恢复#1 容量闸门通过
+  ✅ RUN-0005 边界保护：S0 重复写入被拒 — BOUNDARY_REWRITE_FORBIDDEN
+  ✅ RUN-0005 边界保护：S1 重复写入被拒 — BOUNDARY_REWRITE_FORBIDDEN
+  ✅ RUN-0005 重复写入探测后账本仍为 2 条 — 2 writes
+  [中断 #2] 失败阶段=commit；新确认边界=S3（覆盖旧边界 S1）；已确认=[S0, S1, S2, S3]；剩余=[S4, S5]
+  ✅ RUN-0005 中断#2 新边界覆盖旧边界 — S1 -> S3
+  ✅ RUN-0005 中断#2 已确认前缀正确 — S0,S1,S2,S3
+  ✅ RUN-0005 中断#2 剩余清单正确 — S4,S5
+  ✅ RUN-0005 中断#2 检查点来源未丢失 — checkpoint-48200
+  ✅ RUN-0005 中断#2 边界历史保留首次中断 — 7 history entries
+  ✅ RUN-0005 中断#2 后写入账本仅含 S0..S3 各一次 — S0,S1,S2,S3
+  ✅ RUN-0005 改参后目标 v2 容量满足 — 2 节点；尾部 S4=42GB + S5=54GB
+  ✅ RUN-0005 新活动边界覆盖旧指针且指向 v2 — target-topo-v2-2n-c96
+  ✅ RUN-0005 恢复#2 容量闸门通过
+  ✅ RUN-0005 最终阶段写入数量=剩余分片数 — 2 new writes
+  ✅ RUN-0005 最终恢复结论 RECOVERY_OK — RECOVERY_OK
+  ✅ RUN-0005 恢复摘要与输入检查点一致 — a91c-e20f-53b8-c184-14da-7f33
+  ✅ RUN-0005 全部 6 分片逐项 MATCH — S0:MATCH S1:MATCH S2:MATCH S3:MATCH S4:MATCH S5:MATCH
+  ✅ RUN-0005 写入账本每分片恰好一次 — S0,S1,S2,S3,S4,S5
+  ✅ RUN-0005 已确认前缀分片未在恢复阶段重写 — prefix seqs 1,2,3,4
+  ✅ RUN-0005 尾部分片全部写入新拓扑 v2 — S4@worker-01 S5@worker-01
+  ✅ RUN-0005 最终进度 100% 且剩余清单为空 — 100%
+  [恢复] RECOVERY_OK；摘要 a91c-e20f-53b8-c184-14da-7f33
+  ✅ RUN-0005 运行证据文件齐全且位于 RUN 目录内 — 6 evidence files
+  ✓ 运行记录已固化: records/runs/RUN-0005-param-rescale-tight-capacity/record.json (conclusion=RECOVERY_OK, checks=30/30)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+▶ RUN-0006 · 容量闸门负例：改参为 1 节点 × 40 GB，尾部 96 GB 无法放入
+  参数: 参数修改：第二次中断后目标 v2 仅 1 节点 × 40 GB；剩余 S4(42 GB)+S5(54 GB) 超出容量，恢复必须被容量闸门拦截且不得产生新写入
+  记录目录: records/runs/RUN-0006-capacity-guard-blocked/
+  ✅ RUN-0006 源拓扑容量满足 — 4 节点总用 324/512 GB
+  ✅ RUN-0006 输入检查点摘要固定 — a91c-e20f-53b8-c184-14da-7f33
+  ✅ RUN-0006 输入检查点总量 324 GB — 324 GB
+  ✅ RUN-0006 目标 v1 容量满足（全量规划） — 4 节点总用 324/512 GB
+  [中断 #1] 失败阶段=write；确认边界=S1；已确认=[S0, S1]；剩余=[S2, S3, S4, S5]
+  ✅ RUN-0006 中断#1 已确认前缀正确 — S0,S1
+  ✅ RUN-0006 中断#1 剩余清单正确 — S2,S3,S4,S5
+  ✅ RUN-0006 中断#1 进度只计确认分片 — 33.33%（未确认分片不计入）
+  ✅ RUN-0006 中断#1 检查点来源摘要完整
+  ✅ RUN-0006 恢复#1 容量闸门通过
+  ✅ RUN-0006 边界保护：S0 重复写入被拒 — BOUNDARY_REWRITE_FORBIDDEN
+  ✅ RUN-0006 边界保护：S1 重复写入被拒 — BOUNDARY_REWRITE_FORBIDDEN
+  ✅ RUN-0006 重复写入探测后账本仍为 2 条 — 2 writes
+  [中断 #2] 失败阶段=commit；新确认边界=S3（覆盖旧边界 S1）；已确认=[S0, S1, S2, S3]；剩余=[S4, S5]
+  ✅ RUN-0006 中断#2 新边界覆盖旧边界 — S1 -> S3
+  ✅ RUN-0006 中断#2 已确认前缀正确 — S0,S1,S2,S3
+  ✅ RUN-0006 中断#2 剩余清单正确 — S4,S5
+  ✅ RUN-0006 中断#2 检查点来源未丢失 — checkpoint-48200
+  ✅ RUN-0006 中断#2 边界历史保留首次中断 — 7 history entries
+  ✅ RUN-0006 中断#2 后写入账本仅含 S0..S3 各一次 — S0,S1,S2,S3
+  [容量闸门] 改参后拓扑规划失败：no node in 1x40GB topology can receive S5 (54 GB)
+  ✅ RUN-0006 容量闸门以 CAPACITY_VIOLATION 拦截恢复 — CAPACITY_VIOLATION
+  ✅ RUN-0006 拦截报告包含越界节点 — [{"nodeId":"worker-01","usedGb":96,"capacityGb":40,"overflowGb":56,"shardIds":["S4","S5"]}]
+  ✅ RUN-0006 拦截后未产生任何新写入 — ledger=4
+  ✅ RUN-0006 边界仍停在 S3、剩余清单仍为 S4/S5 — S4,S5
+  ✅ RUN-0006 检查点来源在拦截后仍可追溯
+  [容量闸门] 恢复被阻止；账本保持 4 条已确认写入，边界=S3
+  ✅ RUN-0006 运行证据文件齐全且位于 RUN 目录内 — 4 evidence files
+  ✓ 运行记录已固化: records/runs/RUN-0006-capacity-guard-blocked/record.json (conclusion=BLOCKED_CAPACITY, checks=24/24)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+▶ 套件级一致性与历史保留校验
+  ✅ RUN-0004 结论为 RECOVERY_OK — RECOVERY_OK
+  ✅ RUN-0004 账本 6 个分片各一次写入
+  ✅ RUN-0004 记录包含必需字段
+  ✅ RUN-0005 结论为 RECOVERY_OK — RECOVERY_OK
+  ✅ RUN-0005 账本 6 个分片各一次写入
+  ✅ RUN-0005 记录包含必需字段
+  ✅ RUN-0006 结论为 BLOCKED_CAPACITY — BLOCKED_CAPACITY
+  ✅ RUN-0006 拦截运行账本停在 4 条 — 4
+  ✅ index.jsonl 追加了本次套件的全部运行 — 3/3
+  ✅ 本次运行目录互不相同且均落盘 record.json

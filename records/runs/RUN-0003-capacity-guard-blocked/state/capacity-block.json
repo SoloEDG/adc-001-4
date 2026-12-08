@@ -1,0 +1,44 @@
+{
+  "blockedStage": "resume-after-interrupt-2 / target-v2-capacity-gate",
+  "planError": {
+    "code": "CAPACITY_PLAN_INFEASIBLE",
+    "message": "no node in 1x40GB topology can receive S5 (54 GB)",
+    "details": {
+      "shardId": "S5",
+      "weightGb": 54,
+      "nodeCount": 1,
+      "capacityGb": 40,
+      "partialNodes": [
+        {
+          "id": "worker-01",
+          "capacityGb": 40,
+          "shardIds": [],
+          "usedGb": 0
+        }
+      ],
+      "unplacedShardIds": [
+        "S5",
+        "S4"
+      ]
+    }
+  },
+  "gateReport": {
+    "ok": false,
+    "totalUsedGb": 96,
+    "totalCapacityGb": 40,
+    "nodeCount": 1,
+    "violations": [
+      {
+        "nodeId": "worker-01",
+        "usedGb": 96,
+        "capacityGb": 40,
+        "overflowGb": 56,
+        "shardIds": [
+          "S4",
+          "S5"
+        ]
+      }
+    ]
+  },
+  "writesAfterBlock": 0
+}

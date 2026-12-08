@@ -1,0 +1,21 @@
+{"phase":"wave-1-before-interrupt-1","seq":1,"type":"run-created","at":"2026-12-08T09:41:04.000Z","message":"migration run RUN-0004 created","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"wave-1-before-interrupt-1","seq":2,"type":"resume","at":"2026-12-08T09:41:05.000Z","message":"session started","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"wave-1-before-interrupt-1","seq":3,"type":"freeze-step","at":"2026-12-08T09:41:06.000Z","message":"global step 48200 frozen"}
+{"phase":"wave-1-before-interrupt-1","seq":4,"type":"write-committed","at":"2026-12-08T09:41:08.000Z","message":"wrote S0 (54 GB) to worker-02","shardId":"S0","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"wave-1-before-interrupt-1","seq":5,"type":"shard-confirmed","at":"2026-12-08T09:41:09.000Z","message":"confirmed S0; boundary now S0","shardId":"S0","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"wave-1-before-interrupt-1","seq":6,"type":"write-committed","at":"2026-12-08T09:41:12.000Z","message":"wrote S1 (60 GB) to worker-01","shardId":"S1","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"wave-1-before-interrupt-1","seq":7,"type":"shard-confirmed","at":"2026-12-08T09:41:13.000Z","message":"confirmed S1; boundary now S1","shardId":"S1","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"wave-1-before-interrupt-1","seq":8,"type":"interrupt","at":"2026-12-08T09:41:15.000Z","message":"interruption at phase 'write': 传输链路重置：流式发送下一批分片时连接中断，worker 会话退出"}
+{"phase":"resume-1-and-wave-2-before-interrupt-2","seq":1,"type":"resume","at":"2026-12-08T09:41:17.000Z","message":"session restored from confirmed boundary","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"resume-1-and-wave-2-before-interrupt-2","seq":2,"type":"resume","at":"2026-12-08T09:41:18.000Z","message":"恢复 #1：从边界 S1 继续，跳过已确认前缀 S0/S1","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"resume-1-and-wave-2-before-interrupt-2","seq":3,"type":"write-committed","at":"2026-12-08T09:41:21.000Z","message":"wrote S2 (48 GB) to worker-03","shardId":"S2","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"resume-1-and-wave-2-before-interrupt-2","seq":4,"type":"shard-confirmed","at":"2026-12-08T09:41:22.000Z","message":"confirmed S2; boundary now S2","shardId":"S2","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"resume-1-and-wave-2-before-interrupt-2","seq":5,"type":"write-committed","at":"2026-12-08T09:41:25.000Z","message":"wrote S3 (66 GB) to worker-01","shardId":"S3","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"resume-1-and-wave-2-before-interrupt-2","seq":6,"type":"shard-confirmed","at":"2026-12-08T09:41:26.000Z","message":"confirmed S3; boundary now S3","shardId":"S3","topologyVersion":"target-topo-v1-4n-c128"}
+{"phase":"resume-1-and-wave-2-before-interrupt-2","seq":7,"type":"interrupt","at":"2026-12-08T09:41:28.000Z","message":"interruption at phase 'commit': 第二次中断：目标拓扑提交阶段控制面 ACK 丢失，迁移进程终止"}
+{"phase":"resume-2-and-final-transfer","seq":1,"type":"resume","at":"2026-12-08T09:41:32.000Z","message":"session restored from confirmed boundary","topologyVersion":"target-topo-v2-3n-c128"}
+{"phase":"resume-2-and-final-transfer","seq":2,"type":"resume","at":"2026-12-08T09:41:33.000Z","message":"恢复 #2：第二次中断并改参后，从边界 S3 继续，目标拓扑切换为 v2","topologyVersion":"target-topo-v2-3n-c128"}
+{"phase":"resume-2-and-final-transfer","seq":3,"type":"write-committed","at":"2026-12-08T09:41:36.000Z","message":"wrote S4 (42 GB) to worker-01","shardId":"S4","topologyVersion":"target-topo-v2-3n-c128"}
+{"phase":"resume-2-and-final-transfer","seq":4,"type":"shard-confirmed","at":"2026-12-08T09:41:37.000Z","message":"confirmed S4; boundary now S4","shardId":"S4","topologyVersion":"target-topo-v2-3n-c128"}
+{"phase":"resume-2-and-final-transfer","seq":5,"type":"write-committed","at":"2026-12-08T09:41:40.000Z","message":"wrote S5 (54 GB) to worker-01","shardId":"S5","topologyVersion":"target-topo-v2-3n-c128"}
+{"phase":"resume-2-and-final-transfer","seq":6,"type":"shard-confirmed","at":"2026-12-08T09:41:41.000Z","message":"confirmed S5; boundary now S5","shardId":"S5","topologyVersion":"target-topo-v2-3n-c128"}

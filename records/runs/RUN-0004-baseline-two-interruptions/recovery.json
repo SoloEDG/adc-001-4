@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "conclusion": "RECOVERY_OK",
+  "checkpointId": "checkpoint-48200",
+  "globalStep": 48200,
+  "expectedTensorDigest": "a91c-e20f-53b8-c184-14da-7f33",
+  "observedTensorDigest": "a91c-e20f-53b8-c184-14da-7f33",
+  "shards": [
+    {
+      "shardId": "S0",
+      "expectedTensorHash": "a91c",
+      "observedTensorHash": "a91c",
+      "match": true,
+      "bytes": 18,
+      "optimizerBytes": 36,
+      "writtenOnNode": "worker-02",
+      "topologyVersion": "target-topo-v1-4n-c128",
+      "writeSeq": 1
+    },
+    {
+      "shardId": "S1",
+      "expectedTensorHash": "e20f",
+      "observedTensorHash": "e20f",
+      "match": true,
+      "bytes": 20,
+      "optimizerBytes": 40,
+      "writtenOnNode": "worker-01",
+      "topologyVersion": "target-topo-v1-4n-c128",
+      "writeSeq": 2
+    },
+    {
+      "shardId": "S2",
+      "expectedTensorHash": "53b8",
+      "observedTensorHash": "53b8",
+      "match": true,
+      "bytes": 16,
+      "optimizerBytes": 32,
+      "writtenOnNode": "worker-03",
+      "topologyVersion": "target-topo-v1-4n-c128",
+      "writeSeq": 3
+    },
+    {
+      "shardId": "S3",
+      "expectedTensorHash": "c184",
+      "observedTensorHash": "c184",
+      "match": true,
+      "bytes": 22,
+      "optimizerBytes": 44,
+      "writtenOnNode": "worker-01",
+      "topologyVersion": "target-topo-v1-4n-c128",
+      "writeSeq": 4
+    },
+    {
+      "shardId": "S4",
+      "expectedTensorHash": "14da",
+      "observedTensorHash": "14da",
+      "match": true,
+      "bytes": 14,
+      "optimizerBytes": 28,
+      "writtenOnNode": "worker-01",
+      "topologyVersion": "target-topo-v2-3n-c128",
+      "writeSeq": 5
+    },
+    {
+      "shardId": "S5",
+      "expectedTensorHash": "7f33",
+      "observedTensorHash": "7f33",
+      "match": true,
+      "bytes": 18,
+      "optimizerBytes": 36,
+      "writtenOnNode": "worker-01",
+      "topologyVersion": "target-topo-v2-3n-c128",
+      "writeSeq": 6
+    }
+  ],
+  "recoveredAt": "2026-12-08T09:41:42.000Z"
+}
